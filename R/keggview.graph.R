@@ -8,6 +8,7 @@ keggview.graph <-function(
                            pathway.name,
                            out.suffix="pathview",
                            pdf.size=c(7,7),
+                           output.dir = ".",
 
                           multi.state=TRUE,
                           same.layer=TRUE,
@@ -276,9 +277,13 @@ if(multi.state) {
   if(sum(cpd.idx)>0) ell.col.plot=ell.col
 }
   
-for(np in 1:nplots){
-  gfile=paste(pathway.name, pn.suffix[np],"pdf", sep=".")
-#  gfile=paste(pathway.name, pn.suffix[1],"pdf", sep=".")
+for(np in 1:nplots) {
+  if (!dir.exists(output.dir)) {
+    warning("Specified output directory ", output.dir, " does not exist. Saved images in working directory.")
+    output.dir = "."
+  } 
+  gfile <- file.path(output.dir, paste(pathway.name, pn.suffix[np], "pdf", sep = "."))
+
   out.msg=sprintf(out.fmt, gfile)
   message("Info: ", out.msg)
 

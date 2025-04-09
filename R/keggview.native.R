@@ -8,8 +8,10 @@ function(
                          pathway.name,
                            out.suffix="pathview",
                          kegg.dir=".",
+                         output.dir = ".",
 
                           multi.state=TRUE,
+                          multi.labels="",
                           match.data=TRUE,
                            same.layer=TRUE, #
                          res=300, #
@@ -82,7 +84,12 @@ if(multi.state) {
 
 for(np in 1:nplots){
 #plot setup
- img.file =paste(pathway.name,pn.suffix[np],"png", sep=".")
+  if (!dir.exists(output.dir)) {
+    warning("Specified output directory ", output.dir, " does not exist. Saved images in working directory.")
+    output.dir = "."
+  } 
+  img.file <- file.path(output.dir, paste(pathway.name, pn.suffix[np], "png", sep = "."))
+
  out.msg=sprintf(out.fmt, img.file)
  message("Info: ", out.msg)
   png(img.file, width = width, height = height, res=res)
@@ -121,6 +128,9 @@ if(!is.null(cols.ts.cpd) & nc.cpd>=np){
   pv.pars$sign.cex=cex
   off.sets=c(x=0,y=0)
   align="n"
+
+if (multi.state & length(multi.labels) > 0)
+  text(x = 30, y = height - 15, labels = paste(multi.labels, collapse = "|"), pos = 4, cex = 0.25)
 
 # na.col=colorpanel2(1, low=na.col, high=na.col)
  ucol.gene=unique(as.vector(cols.ts.gene))
